@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SohPlanet - NASA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>SohPlanet</h1>
+    <h2>Descubra uma imagem incrível do espaço!</h2>
+
+    <div class="nasa-container">
+        <label for="dateInput">Escolha uma data:</label>
+        <input type="date" id="dateInput">
+        <button id="btnBuscarNasa">Buscar</button>
+        <button id="btnVoltarNasa">Voltar</button>
+    </div>
+
+    <div id="nasaResultado"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiKey = "CsVzp67QIGcSjh2zfNQpq0HnfUZSp4hEDZTJB6p5";
+            const btnBuscar = document.getElementById("btnBuscarNasa");
+            const btnVoltar = document.getElementById("btnVoltarNasa");
+            const resultado = document.getElementById("nasaResultado");
+            const dateInput = document.getElementById("dateInput");
+
+            btnBuscar.addEventListener("click", async () => {
+                const date = dateInput.value;
+                if (!date) {
+                    alert("Escolha uma data válida!");
+                    return;
+                }
+
+                resultado.innerHTML = "<p>Carregando...</p>";
+                console.log("Buscando APOD para a data:", date);
+
+                try {
+                    const res = await fetch(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}&date=${date}`);
+                    console.log("Resposta HTTP:", res.status);
+                    if (!res.ok) throw new Error("Erro na requisição");
+
+                    const data = await res.json();
+                    console.log("Dados recebidos:", data);
+
+                    resultado.innerHTML = `
+                        <div class="card">
+                            <h3>${data.title}</h3>
+                            <p class="data">${data.date}</p>
+                            ${data.media_type === "image"
+                                ? `<img src="${data.url}" alt="${data.title}">`
+                                : `<iframe src="${data.url}" frameborder="0" allowfullscreen></iframe>`}
+                            <p class="descricao">${data.explanation}</p>
+                        </div>
+                    `;
+                } catch (err) {
+                    console.error("Erro ao buscar a imagem:", err);
+                    resultado.innerHTML = "<p>Erro ao buscar a imagem. Tente outra data.</p>";
+                }
+            });
+
+            btnVoltar.addEventListener("click", () => {
+                window.location.href = "index.html";
+            });
+        });
+    </script>
+</body>
+</html>

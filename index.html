@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SohPlanet - APIs Diversas</title>
+    <link rel="stylesheet" href="style.css">   
+</head>
+<body>
+    <h1>SohPlanet</h1>
+    <h2>Bem-vindo ao SohPlanet, o site que ama a nasa e ainda ajuda você a descobrir seu endereço e receitas!</h2>
+
+    <div class="container">
+        <h1>Escolha uma API</h1>
+        <div class="Botoes">
+            <button id="btncep">API de CEP</button>
+            <button id="btnNasa">API da Nasa</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btncep").addEventListener("click", function() {
+            window.location.href = "apicep.html";
+        });
+
+        document.getElementById("btnNasa").addEventListener("click", function() {
+            window.location.href = "apinasa.html";
+        });
+    </script>
+</body>
+</html>
